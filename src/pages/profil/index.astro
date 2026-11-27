@@ -170,7 +170,9 @@ const siteGeometreTopo = 'https://geometre-topo.vercel.app/?utm_source=profil&ut
             </a>
           </div>
           <div class="pf-tools-row">
-            <a class="pf-link" href="/profil/olouou-alain-stephane.vcf" download="Alain-Stephane-Olouou.vcf"><Icon name="contact" size={20} /> Ajouter à mes contacts</a>
+            {/* Pas d'attribut download : sur iPhone, Safari ouvre alors directement la fiche « Créer un contact »
+                au lieu de ranger le fichier dans Fichiers ; Android le télécharge et l'ouvre dans Contacts. */}
+            <a class="pf-link" href="/profil/olouou-alain-stephane.vcf"><Icon name="contact" size={20} /> Ajouter à mes contacts</a>
             <button type="button" class="pf-link" data-share><Icon name="share" size={20} /> Partager ce profil</button>
             <button type="button" class="pf-link" data-wakelock aria-pressed="false" hidden><Icon name="sun" size={20} /> <span data-wakelock-label>Garder l’écran allumé</span></button>
           </div>
