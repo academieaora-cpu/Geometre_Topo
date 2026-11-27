@@ -35,6 +35,7 @@ export function sourceLabel(source: string): string {
   const s = source.toLowerCase();
   if (s === FICHE_GOOGLE_SOURCE) return 'Fiche Google (bouton « Site Web »)';
   if (s === 'google/cpc') return 'Annonce Google';
+  if (s.startsWith('profil')) return 'Profil personnel (/profil)';
   if (s === 'direct') return 'Accès direct (lien tapé, favori, message)';
   if (/^(google\.[a-z.]+|maps\.google\.[a-z.]+)$/.test(s)) return 'Recherche Google';
   if (/(^|\.)facebook\.com$|^fb\.me$/.test(s) || s.startsWith('facebook')) return 'Facebook';

@@ -21,8 +21,9 @@ export const site = {
   name: 'Géomètre Topo',
   legalName: 'Géomètre Topo',
   /**
-   * Nom du responsable : à la demande du client, il ne figure que dans les mentions légales et la politique de
-   * confidentialité (obligation légale), marqué data-nosnippet pour que Google ne l'affiche jamais dans ses résultats.
+   * Nom du responsable : à la demande du client, il ne figure sur aucune page indexée par Google. Il apparaît dans les
+   * mentions légales et la politique de confidentialité (obligation légale, en data-nosnippet) et sur le profil
+   * personnel /profil, qui n'est pas indexé.
    */
   owner: 'Olou’ou Alain Stéphane',
   ownerTitle: 'Géomètre Topographe',

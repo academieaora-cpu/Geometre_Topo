@@ -1,4 +1,4 @@
-# « Bipeur » : vérifie toutes les 10 minutes que le site et sa base de données répondent.
+# « Bipeur » : vérifie toutes les 10 minutes que le site, le profil personnel (/profil) et la base de données répondent.
 # - Garde actives les fonctions serveur et la base (requête réelle via /api/health).
 # - En cas d'échec, l'exécution passe en rouge et GitHub envoie un e-mail d'alerte
 #   (Settings > Notifications > Actions : « Send notifications for failed workflows only »).
@@ -25,6 +25,12 @@ jobs:
           echo "Accueil : HTTP $code"
           test "$code" = "200"
           grep -q "Géomètre Topo" page.html
+      - name: Profil personnel (/profil)
+        run: |
+          code=$(curl -sS -o profil.html -w '%{http_code}' --retry 2 --retry-delay 10 --max-time 30 "$SITE_URL/profil")
+          echo "Profil : HTTP $code"
+          test "$code" = "200"
+          grep -q "Alain Stéphane" profil.html
       - name: Fonctions serveur et base de données
         run: |
           code=$(curl -sS -o health.json -w '%{http_code}' --retry 2 --retry-delay 10 --max-time 30 "$SITE_URL/api/health")
