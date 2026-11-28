@@ -1,0 +1,31 @@
+# « Bipeur » du profil personnel d'OLOU'OU Alain Stéphane (site séparé : https://alain-stephane-olouou.vercel.app).
+# Vérifie que la page et la carte de contact répondent. En cas d'échec, l'exécution passe en rouge et GitHub envoie
+# un e-mail d'alerte. GitHub lance les tâches planifiées quand il le peut : en pratique plusieurs fois par jour.
+name: Bipeur du profil personnel
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PROFIL_URL: https://alain-stephane-olouou.vercel.app
+    steps:
+      - name: Page du profil
+        run: |
+          code=$(curl -sS -o profil.html -w '%{http_code}' --retry 2 --retry-delay 10 --max-time 30 "$PROFIL_URL/")
+          echo "Profil : HTTP $code"
+          test "$code" = "200"
+          grep -q "Alain Stéphane" profil.html
+      - name: Carte de contact
+        run: |
+          code=$(curl -sS -o contact.vcf -w '%{http_code}' --retry 2 --retry-delay 10 --max-time 30 "$PROFIL_URL/alain-stephane-olouou.vcf")
+          echo "Carte de contact : HTTP $code"
+          test "$code" = "200"
+          grep -q "BEGIN:VCARD" contact.vcf

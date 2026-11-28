@@ -22,8 +22,6 @@ interface Props {
   whatsappMessage?: string;
   /** Mise en page minimale (administration). */
   bare?: boolean;
-  /** Page autonome (profil personnel) : sans en-tête, pied de page ni bouton flottant du site, mais avec la mesure d'audience. */
-  standalone?: boolean;
 }
 
 const {
@@ -37,7 +35,6 @@ const {
   hideFab = false,
   whatsappMessage,
   bare = false,
-  standalone = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href;
@@ -75,12 +72,12 @@ const structured = noindex ? [] : [organizationJsonLd(Astro.site!), ...jsonLd];
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    {!bare && !standalone && <Header />}
+    {!bare && <Header />}
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
-    {!bare && !standalone && <Footer />}
-    {!bare && !standalone && !hideFab && <WhatsAppFab message={whatsappMessage} />}
+    {!bare && <Footer />}
+    {!bare && !hideFab && <WhatsAppFab message={whatsappMessage} />}
     {!bare && <Analytics />}
   </body>
 </html>

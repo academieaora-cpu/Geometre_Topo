@@ -38,20 +38,6 @@ situations, les étapes, les documents à préparer, les limites, la FAQ et le m
    La plus récente s’affiche automatiquement sur l’accueil (section « Sur le terrain »).
 3. `npm test` vérifie que chaque photo existe et que la couverture ne montre pas le visage du géomètre.
 
-## Profil personnel (/profil)
-
-Page de présentation d’OLOU’OU Alain Stéphane, à partager par son lien ou son code QR (LinkedIn, Facebook, WhatsApp,
-candidatures). Dossier à part : `src/pages/profil/` (page et carte de contact `.vcf`), contenu dans
-`src/data/profil.ts` (repris de son CV et de son profil LinkedIn : n’y ajouter que des éléments qu’il a validés),
-fichiers statiques dans `public/profil/` (code QR, image de partage).
-
-- **Non indexée** (meta `noindex` et en-tête `X-Robots-Tag` dans `vercel.json`, hors sitemap) : son nom ne doit pas
-  sortir dans les résultats de recherche. Pour la rendre trouvable par son nom, retirer `noindex` dans la page,
-  la règle `/profil(.*)` de `vercel.json` et `profil` du filtre du sitemap.
-- Surveillée par le bipeur (étape « Profil personnel »).
-- Code QR : `python3 -c "import qrcode, qrcode.image.svg as s; qrcode.make('https://geometre-topo.vercel.app/profil', image_factory=s.SvgPathImage, border=1).save('public/profil/qr-profil.svg')"`
-  (seulement si l’adresse du site change).
-
 ## Ajouter une réalisation (portfolio)
 
 `src/data/projects.ts` : un exemple commenté indique les champs. N’ajouter que des projets réels, anonymisés, avec

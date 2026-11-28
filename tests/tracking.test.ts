@@ -10,6 +10,5 @@ test('les sources de visite ont un nom lisible', () => {
   assert.equal(sourceLabel('l.facebook.com'), 'Facebook');
   assert.equal(sourceLabel('direct'), 'Accès direct (lien tapé, favori, message)');
   assert.equal(sourceLabel('google/cpc'), 'Annonce Google');
-  assert.equal(sourceLabel('profil/lien'), 'Profil personnel (/profil)');
   assert.equal(sourceLabel('maligah.com'), 'maligah.com');
 });

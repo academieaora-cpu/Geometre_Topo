@@ -47,15 +47,6 @@
           "value": "noindex, nofollow"
         }
       ]
-    },
-    {
-      "source": "/profil(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
     }
   ],
   "redirects": [
