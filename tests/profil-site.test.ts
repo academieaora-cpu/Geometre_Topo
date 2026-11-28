@@ -5,8 +5,8 @@ import { join } from 'node:path';
 
 /**
  * Le profil personnel d'OLOU'OU Alain Stéphane est un site à part (dossier profil-alain-stephane/, publié sur
- * alain-stephane-olouou.vercel.app). À sa demande, il n'a rien à voir avec le site du cabinet : ces tests empêchent
- * de mélanger à nouveau les deux.
+ * alain-stephane-olouou.vercel.app). À sa demande, il n'a rien à voir avec l'entreprise Géomètre Topo et son site :
+ * ces tests empêchent de mélanger à nouveau les deux.
  */
 const DOSSIER = 'profil-alain-stephane';
 const URL_PROFIL = 'https://alain-stephane-olouou.vercel.app';
@@ -14,21 +14,21 @@ const EMAIL = 'alainstephaneolouou@gmail.com';
 const lire = (fichier: string) => readFileSync(join(DOSSIER, fichier), 'utf8');
 const PUBLIES = ['index.html', 'styles.css', 'app.js', 'vercel.json', 'alain-stephane-olouou.vcf', 'qr.svg'];
 
-const MENTIONS_CABINET = [
+const MENTIONS_ENTREPRISE = [
   /g[ée]om[èe]tre[\s-]*topo(?![a-zà-ÿ])/i, // « Géomètre Topo », geometre-topo (mais pas « géomètre topographe »)
   /geometretopogeometre/i,
   /cradat/i,
-  /geometregeometregeometre|geometre_topo_/i, // pages Facebook et Instagram du cabinet
+  /geometregeometregeometre|geometre_topo_/i, // pages Facebook et Instagram de l'entreprise
 ];
 
-test('le profil ne mentionne pas le cabinet', () => {
+test('le profil ne mentionne pas l’entreprise', () => {
   for (const fichier of PUBLIES) {
     const contenu = lire(fichier);
-    for (const motif of MENTIONS_CABINET) assert.ok(!motif.test(contenu), `${fichier} contient ${motif}`);
+    for (const motif of MENTIONS_ENTREPRISE) assert.ok(!motif.test(contenu), `${fichier} contient ${motif}`);
   }
 });
 
-test('le site du cabinet ne mentionne pas le profil personnel', () => {
+test('le site de l’entreprise ne mentionne pas le profil personnel', () => {
   const fichiers = (dossier: string): string[] =>
     readdirSync(dossier).flatMap((nom) => {
       const chemin = join(dossier, nom);
@@ -40,7 +40,7 @@ test('le site du cabinet ne mentionne pas le profil personnel', () => {
     assert.ok(!contenu.includes('alain-stephane-olouou'), `${fichier} renvoie vers le profil personnel`);
     assert.ok(!contenu.includes('alainstephaneolouou'), `${fichier} contient l'e-mail personnel`);
   }
-  assert.ok(!existsSync('src/pages/profil'), 'le site du cabinet ne doit plus avoir de page /profil');
+  assert.ok(!existsSync('src/pages/profil'), 'le site de l’entreprise ne doit plus avoir de page /profil');
 });
 
 test('coordonnées personnelles et adresse propre au profil', () => {

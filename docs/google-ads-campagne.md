@@ -29,7 +29,7 @@ quotidien et ajouté lui-même son moyen de paiement dans Google Ads.
 
 ### 1. Géomètre à Yaoundé → page d'accueil
 Mots clés : géomètre yaoundé · géomètre à yaoundé · géomètre topographe yaoundé · topographe yaoundé ·
-cabinet géomètre yaoundé · géomètre topographe · géomètre cameroun · numéro géomètre
+géomètre topographe · géomètre cameroun · numéro géomètre
 
 Titres : Géomètre à Yaoundé · Géomètre topographe Yaoundé · Basé à Cradat, Yaoundé · Devis avant intervention ·
 Géomètre diplômé de l'ENSTP · GNSS et station totale · Levés, bornes, implantation · Réponse sur WhatsApp ·

@@ -100,8 +100,9 @@ robots.txt, 404 utile, Open Graph + image 1200×630, JSON-LD `ProfessionalServic
 | comment vérifier les limites d’un terrain, géomètre pour terrain à vendre | article « vérifier avant achat » + /services/conseil-terrain |
 | quel professionnel consulter avant de construire | article « rôle du géomètre dans la construction » |
 
-Ce sont des hypothèses : les prioriser ensuite avec les **requêtes réelles** de Search Console. « Cabinet de
-géomètre » n’est **pas** utilisé tant que le statut réel de l’activité n’est pas confirmé. Aucune page géographique
+Ce sont des hypothèses : les prioriser ensuite avec les **requêtes réelles** de Search Console. Géomètre Topo est une
+jeune entreprise, **pas un cabinet** (statut réglementé au Cameroun) : le mot « cabinet » n’est utilisé nulle part
+(vérifié par `tests/vocabulaire.test.ts`) tant qu’Alain Stéphane n’a pas confirmé un changement de statut. Aucune page géographique
 artificielle n’a été créée ; en créer seulement pour des localités réellement desservies, avec du contenu propre.
 
 ## 6. Hébergement et disponibilité

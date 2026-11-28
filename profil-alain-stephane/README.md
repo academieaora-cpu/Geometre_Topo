@@ -3,8 +3,8 @@
 Site autonome, publié à part : **https://alain-stephane-olouou.vercel.app**
 (projet Vercel `alain-stephane-olouou`, dossier racine `profil-alain-stephane`).
 
-Il n'a **aucun lien avec le site du cabinet** : pas de mention, pas de lien, pas de mesure d'audience commune.
-Ne pas le rattacher au site du cabinet, et ne pas y ajouter de lien vers lui.
+Il n'a **aucun lien avec l'entreprise Géomètre Topo** ni avec son site : pas de mention, pas de lien, pas de mesure
+d'audience commune, dans un sens comme dans l'autre.
 
 ## Contenu
 
